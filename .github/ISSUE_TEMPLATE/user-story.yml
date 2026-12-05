@@ -1,0 +1,31 @@
+name: User story
+description: A user story with acceptance criteria
+labels: ["type:story"]
+body:
+  - type: input
+    id: story-id
+    attributes:
+      label: Story ID
+      description: ID from docs/requirements/user-stories.md (e.g. AUTH-1)
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: As a [role], I want [action], so that [benefit].
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Verifiable criteria. Each one should map to at least one test.
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: input
+    id: adrs
+    attributes:
+      label: Related ADRs
+      placeholder: ADR-005, ADR-014
