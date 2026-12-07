@@ -1,6 +1,6 @@
 # Registro de decisiones de arquitectura
 
-Cada decisión técnica del proyecto se documenta como un ADR (Architecture Decision Record): contexto, decisión, alternativas consideradas y consecuencias. Las decisiones se tomaron el 2026-12-05, durante la Etapa 0.
+Cada decisión técnica del proyecto se documenta como un ADR (Architecture Decision Record): contexto, decisión, alternativas consideradas y consecuencias. Las ADR-001 a ADR-019 se tomaron el 2026-12-05 (Etapa 0, diseño). Las ADR-020 a ADR-025 se tomaron el 2026-12-07 (Etapa 1, fundamentos).
 
 | ADR | Título | Estado |
 |---|---|---|
@@ -23,3 +23,9 @@ Cada decisión técnica del proyecto se documenta como un ADR (Architecture Deci
 | [ADR-017](ADR-017-flujo-de-trabajo-concurrencia-y-sla-ante-cambios.md) | Flujo de trabajo, concurrencia y SLA ante cambios | Aceptada |
 | [ADR-018](ADR-018-comentarios-historial-y-garantias-en-la-base.md) | Comentarios, historial y garantías en la base | Aceptada |
 | [ADR-019](ADR-019-sla-tickets-en-riesgo-y-reportes.md) | SLA, tickets en riesgo y reportes | Aceptada |
+| [ADR-020](ADR-020-repositorio-y-flujo-de-trabajo.md) | Repositorio y flujo de trabajo | Aceptada |
+| [ADR-021](ADR-021-calidad-de-codigo-typescript-estricto-eslint-prettier-y-veri.md) | Calidad de código: TypeScript estricto, ESLint, Prettier y verificación de commits | Aceptada |
+| [ADR-022](ADR-022-estructura-del-backend-por-modulos-de-dominio.md) | Estructura del backend por módulos de dominio | Aceptada |
+| [ADR-023](ADR-023-validacion-con-zod-y-openapi-generado-desde-los-esquemas.md) | Validación con Zod y OpenAPI generado desde los esquemas | Aceptada |
+| [ADR-024](ADR-024-logs-estructurados-con-pino-y-endpoints-de-salud.md) | Logs estructurados con Pino y endpoints de salud | Aceptada |
+| [ADR-025](ADR-025-errores-con-problem-details-rfc-9457.md) | Errores con Problem Details (RFC 9457) | Aceptada |
