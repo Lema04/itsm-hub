@@ -1,6 +1,6 @@
 name: User story
 description: A user story with acceptance criteria
-labels: ["type:story"]
+labels: ['type:story']
 body:
   - type: input
     id: story-id
@@ -21,7 +21,7 @@ body:
     attributes:
       label: Acceptance criteria
       description: Verifiable criteria. Each one should map to at least one test.
-      placeholder: "- [ ] ..."
+      placeholder: '- [ ] ...'
     validations:
       required: true
   - type: input
