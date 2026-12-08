@@ -1,0 +1,5 @@
+packages:
+  - backend
+
+# Supply-chain hardening: do not install versions published less than 14 days ago (value in minutes).
+minimumReleaseAge: 20160
