@@ -19,3 +19,4 @@ Frontend, backend e infraestructura se mantienen juntos para simplificar el desa
 
 - Instalaciones rápidas y estrictas.
 - Requiere pnpm instalado y fijado con el campo packageManager.
+- pnpm se instala con npm install -g pnpm: Corepack no se distribuye desde Node 25. En el CI lo instala pnpm/action-setup (ADR-026).
