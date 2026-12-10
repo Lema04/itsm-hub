@@ -3,3 +3,10 @@ packages:
 
 # Supply-chain hardening: do not install versions published less than 14 days ago (value in minutes).
 minimumReleaseAge: 20160
+
+# Security fixes for GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (cross-spawn)
+# and GHSA-3924-r96c-gp9w (minimatch). Remove these exceptions after 2026-12-14,
+# when both versions are older than 14 days.
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
+  - minimatch@11.0.10
