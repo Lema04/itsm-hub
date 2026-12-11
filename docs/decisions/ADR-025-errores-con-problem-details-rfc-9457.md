@@ -21,3 +21,8 @@ Se necesita un formato de error uniforme, sin stack traces ni detalles de la bas
 
 - Un estándar publicado suma criterio técnico al portfolio.
 - El frontend decide por code y no por el texto del mensaje.
+
+## Actualización (2026-12-11)
+
+El campo `type` no usa URLs de un dominio. El ejemplo original, con `https://itsm-hub.dev/...`, era ilustrativo y ese dominio no pertenece al proyecto. El estándar acepta cualquier URI, así que se usan URNs con la forma `urn:itsm-hub:problem:<codigo-en-kebab-case>`, por ejemplo `urn:itsm-hub:problem:ticket-invalid-transition`. Se pueden reemplazar por URLs reales si algún día se publica documentación de errores. Ver ADR-027.
+

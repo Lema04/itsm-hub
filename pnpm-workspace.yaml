@@ -1,6 +1,11 @@
 packages:
   - backend
 
+# pnpm blocks dependency install scripts by default. Only esbuild is allowed:
+# it validates its platform binary (used by tsx and Vite/Vitest).
+allowBuilds:
+  esbuild: true
+
 # Supply-chain hardening: do not install versions published less than 14 days ago (value in minutes).
 minimumReleaseAge: 20160
 
