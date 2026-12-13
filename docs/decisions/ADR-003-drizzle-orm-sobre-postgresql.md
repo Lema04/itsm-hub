@@ -23,3 +23,7 @@ El proyecto busca demostrar SQL más allá de lo básico: relaciones, índices, 
 - El SQL queda visible y tipado, incluso en reportes con agregaciones.
 - La API todavía puede moverse y parte de la documentación corresponde a versiones previas.
 - Una eventual migración a Prisma sería costosa, pero la capa de repositorios la aísla.
+
+## Actualización (2026-12-13)
+
+Al iniciar la capa de datos se verificó que la versión 1.0 de Drizzle sigue en release candidate. Se adopta la línea estable: `drizzle-orm` 0.45.4 con `drizzle-kit` 0.31.11, ambos fijados de forma exacta y siempre en pareja. La migración a la 1.0 queda para cuando sea estable. Ver ADR-028.

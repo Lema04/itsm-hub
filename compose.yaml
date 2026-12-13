@@ -1,0 +1,26 @@
+name: itsm-hub
+
+services:
+  db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      # Local development credentials only. They are not secrets.
+      POSTGRES_USER: itsm
+      POSTGRES_PASSWORD: itsm_dev_password
+      POSTGRES_DB: itsm_hub
+    ports:
+      # Bound to the loopback interface so the database is not reachable from the network.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      # PostgreSQL 18+ images keep PGDATA under /var/lib/postgresql/<major>/docker,
+      # so the volume is mounted on the parent directory.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U itsm -d itsm_hub']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

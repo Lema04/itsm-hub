@@ -10,17 +10,20 @@ export interface ShutdownOptions {
   readonly server: ClosableServer;
   readonly logger: Pick<Logger, 'info' | 'error'>;
   readonly exit: (code: number) => void;
+  /** Releases resources (for example the database pool) once the server has stopped. */
+  readonly cleanup?: () => Promise<void>;
   readonly timeoutMs?: number;
 }
 
 /**
  * Returns a handler that stops accepting connections, waits for in-flight
- * requests and exits. A timer forces the exit if it takes too long.
+ * requests, releases resources and exits. A timer forces the exit if it takes too long.
  */
 export function createShutdownHandler({
   server,
   logger,
   exit,
+  cleanup,
   timeoutMs = 10_000,
 }: ShutdownOptions): (signal: string) => void {
   let shuttingDown = false;
@@ -39,14 +42,25 @@ export function createShutdownHandler({
     timer.unref();
 
     server.close((error) => {
-      clearTimeout(timer);
       if (error) {
+        clearTimeout(timer);
         logger.error({ err: error }, 'Error while closing the server');
         exit(1);
         return;
       }
       logger.info('Server closed');
-      exit(0);
+
+      void (cleanup?.() ?? Promise.resolve()).then(
+        () => {
+          clearTimeout(timer);
+          exit(0);
+        },
+        (cleanupError: unknown) => {
+          clearTimeout(timer);
+          logger.error({ err: cleanupError }, 'Error while releasing resources');
+          exit(1);
+        },
+      );
     });
     server.closeIdleConnections();
   };
