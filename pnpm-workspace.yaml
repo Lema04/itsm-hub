@@ -5,6 +5,11 @@ packages:
 # it validates its platform binary (used by tsx and Vite/Vitest).
 allowBuilds:
   esbuild: true
+  # Pulled in by Testcontainers (dev only). Their install scripts are optional
+  # (native acceleration and a protobuf version check), so they stay blocked.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
 
 # Supply-chain hardening: do not install versions published less than 14 days ago (value in minutes).
 minimumReleaseAge: 20160

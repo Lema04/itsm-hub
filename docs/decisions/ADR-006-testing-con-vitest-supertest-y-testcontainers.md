@@ -24,3 +24,7 @@ Los tests de integración deben verificar restricciones, índices y transaccione
 
 - Los tests corren contra la misma base que usará producción.
 - Requiere Docker y las pruebas de integración arrancan más lento.
+
+## Actualización (2026-12-13)
+
+Las pruebas de integración usan una base plantilla migrada y una base de datos por archivo de test, creada con `CREATE DATABASE ... TEMPLATE`. Si se define `TEST_DATABASE_URL`, se usa ese servidor en lugar de Testcontainers, lo que permite trabajar sin Docker. La convención de nombres es `*.test.ts` para unitarias y de API, y `*.integration.test.ts` para las de integración. Ver ADR-027 y ADR-028.

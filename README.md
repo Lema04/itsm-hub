@@ -2,7 +2,7 @@
 
 A help desk / IT service management system: requesters report incidents, technicians work them through a controlled workflow, and administrators supervise service quality through SLA tracking and reports.
 
-> **Status:** Stage 1 (foundations) in progress. The backend skeleton runs (configuration, logging, error handling and health checks). Tickets and authentication are not implemented yet. This README describes the planned scope, not shipped features.
+> **Status:** Stage 1 (foundations) in progress. The backend skeleton runs (configuration, logging, error handling and health checks) and the database layer is in place (PostgreSQL, Drizzle migrations, integration tests). Authentication and tickets are not implemented yet. This README describes the planned scope, not shipped features.
 
 ## Why this project
 
@@ -24,7 +24,7 @@ Deferred to later versions: IT assets, attachments, knowledge base, a separate s
 | Area | Choice |
 |---|---|
 | Backend | Node.js 26 (LTS), Express 5, TypeScript |
-| Database | PostgreSQL, Drizzle ORM |
+| Database | PostgreSQL 18, Drizzle ORM |
 | Background jobs | pg-boss |
 | Auth | Short-lived JWT access token + rotating refresh token, Argon2id |
 | Testing | Vitest, Supertest, Testcontainers |
@@ -37,10 +37,15 @@ Requirements: Node.js 26 (see `.nvmrc`) and pnpm (`npm install -g pnpm`).
 
 ```bash
 pnpm install
+docker compose up -d db                # PostgreSQL 18 on localhost:5432
 cp backend/.env.example backend/.env   # PowerShell: Copy-Item backend/.env.example backend/.env
-pnpm --filter @itsm-hub/backend dev    # then open http://localhost:3000/health
+pnpm --filter @itsm-hub/backend db:migrate
+pnpm --filter @itsm-hub/backend dev    # then open http://localhost:3000/ready
 pnpm test                              # unit and API tests
+pnpm --filter @itsm-hub/backend test:integration   # needs Docker (Testcontainers)
 ```
+
+After changing a table definition, run `pnpm --filter @itsm-hub/backend db:generate` and commit the new migration; CI fails if it is missing.
 
 ## Documentation
 

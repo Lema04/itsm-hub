@@ -12,7 +12,11 @@ import { parse } from './shared/validation/parse.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'silent' });
+const config = loadConfig({
+  NODE_ENV: 'test',
+  LOG_LEVEL: 'silent',
+  DATABASE_URL: 'postgres://user:secret@localhost:5432/itsm_hub',
+});
 
 const testRoutes = Router();
 testRoutes.get('/boom', () => {
