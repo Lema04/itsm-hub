@@ -2,7 +2,7 @@
 
 A help desk / IT service management system: requesters report incidents, technicians work them through a controlled workflow, and administrators supervise service quality through SLA tracking and reports.
 
-> **Status:** Stage 1 (foundations) in progress. The backend skeleton runs (configuration, logging, error handling and health checks) and the database layer is in place (PostgreSQL, Drizzle migrations, integration tests). Authentication and tickets are not implemented yet. This README describes the planned scope, not shipped features.
+> **Status:** Stage 1 (foundations) in progress. The backend skeleton runs (configuration, logging, error handling and health checks) and the database layer is in place (PostgreSQL, Drizzle migrations, integration tests). Authentication (register, login, refresh, logout) is implemented; tickets are not yet. This README describes the planned scope, not shipped features.
 
 ## Why this project
 
@@ -40,6 +40,8 @@ pnpm install
 docker compose up -d db                # PostgreSQL 18 on localhost:5432
 cp backend/.env.example backend/.env   # PowerShell: Copy-Item backend/.env.example backend/.env
 pnpm --filter @itsm-hub/backend db:migrate
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='a-long-temporary-password' \
+  pnpm --filter @itsm-hub/backend db:seed-admin   # first administrator (PowerShell: set the variables first)
 pnpm --filter @itsm-hub/backend dev    # then open http://localhost:3000/ready
 pnpm test                              # unit and API tests
 pnpm --filter @itsm-hub/backend test:integration   # needs Docker (Testcontainers)
@@ -56,6 +58,7 @@ Design documents are written in Spanish; code, commits and this README are in En
 - [Ticket state machine](docs/architecture/ticket-state-machine.md)
 - [Permissions matrix](docs/architecture/permissions-matrix.md)
 - [Data model](docs/database/erd.md)
+- [Authentication API](docs/api/auth.md)
 
 ## Roadmap
 

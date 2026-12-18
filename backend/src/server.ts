@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { createModules } from './composition.js';
 import { ConfigError, loadConfig } from './config/env.js';
 import { createDatabase } from './db/client.js';
 import { createDatabaseReadinessCheck } from './db/readiness.js';
@@ -9,10 +10,12 @@ function main(): void {
   const config = loadConfig();
   const logger = createLogger(config);
   const database = createDatabase(config, logger);
+  const modules = createModules({ config, db: database.db });
   const app = createApp({
     config,
     logger,
     readinessChecks: [createDatabaseReadinessCheck(database.pool)],
+    apiRouters: modules.apiRouters,
   });
 
   const server = app.listen(config.port, () => {

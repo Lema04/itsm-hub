@@ -23,3 +23,7 @@ El proyecto busca demostrar criterio de seguridad. La aplicación es una SPA con
 ## Consecuencias
 
 - Más código y más superficie de ataque, por lo que requiere tests de seguridad explícitos: token reutilizado, vencido y usuario desactivado.
+
+## Actualización (2026-12-14)
+
+Los detalles de implementación (formato de las contraseñas, de los tokens y de la cookie, protección CSRF y límites de intentos) están en la ADR-029.

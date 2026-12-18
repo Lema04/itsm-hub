@@ -32,5 +32,5 @@ El paquete 3 de la Etapa 1 crea el esqueleto ejecutable del backend sobre las de
 ## Consecuencias
 
 - Mientras no haya dependencias registradas, `/ready` responde siempre afirmativamente. El chequeo de la base se agrega con el paquete 4.
-- Quedan pendientes: el prefijo de la API (por ejemplo `/api/v1`), CORS y `trust proxy`, que se deciden cuando haya módulos y despliegue.
+- Quedan pendientes: CORS, que se decide cuando exista el frontend. El prefijo `/api/v1` y `trust proxy` (`TRUST_PROXY_HOPS`) se resolvieron en la ADR-029.
 - Las reglas de redacción de logs y la respuesta de errores inesperados se verificaron rompiendo cada una a propósito y confirmando que los tests fallan.

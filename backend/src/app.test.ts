@@ -4,19 +4,15 @@ import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from './app.js';
-import { loadConfig } from './config/env.js';
 import { createHealthRouter, type ReadinessCheck } from './modules/health/health.routes.js';
 import { NotFoundError } from './shared/errors/app-error.js';
 import { createLogger } from './shared/logger.js';
+import { buildTestConfig } from './test/config.js';
 import { parse } from './shared/validation/parse.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-const config = loadConfig({
-  NODE_ENV: 'test',
-  LOG_LEVEL: 'silent',
-  DATABASE_URL: 'postgres://user:secret@localhost:5432/itsm_hub',
-});
+const config = buildTestConfig();
 
 const testRoutes = Router();
 testRoutes.get('/boom', () => {

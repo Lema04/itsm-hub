@@ -25,3 +25,8 @@ Complementa la ADR-005 con las reglas de operación de cuentas.
 
 - La desactivación y el cambio de rol tienen efecto inmediato.
 - El middleware hace una consulta por clave primaria en cada solicitud.
+
+## Actualización (2026-12-14)
+
+- Se agrega la historia AUTH-8, el cambio de contraseña por el propio usuario, necesaria para que `must_change_password` pueda cumplirse.
+- El registro responde 409 cuando el email ya existe, como pide la historia AUTH-1. Esto permite averiguar si un email está registrado; el límite de intentos reduce el riesgo. Ver ADR-029.
