@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../app.js';
-import { loadConfig } from '../config/env.js';
 import { createLogger } from '../shared/logger.js';
+import { buildTestConfig } from '../test/config.js';
 import { createTestDatabase, type TestDatabase } from '../test/integration/test-database.js';
 import { createDatabaseReadinessCheck } from './readiness.js';
 
@@ -22,7 +22,7 @@ describe('database readiness', () => {
   });
 
   it('/ready reports the database as up, then as down once its connections are gone', async () => {
-    const config = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'silent', DATABASE_URL: testDb.url });
+    const config = buildTestConfig({ DATABASE_URL: testDb.url });
     const app = createApp({
       config,
       logger: createLogger(config),

@@ -25,3 +25,7 @@ El plan prevé un monolito modular. Organizar por capas técnicas globales ocult
 
 - Los límites entre dominios son explícitos y verificables, por ejemplo con reglas de lint sobre las importaciones.
 - Requiere disciplina para no saltarse la regla de acceso entre módulos.
+
+## Actualización (2026-12-14)
+
+La regla de acceso entre módulos se hace cumplir con `no-restricted-imports` en `eslint.config.js`: dentro de `backend/src/modules`, no se pueden importar archivos `*.repository`, `*.controller` ni `*.routes` de otro módulo. Se permiten sus servicios y los esquemas de tablas, necesarios para las claves foráneas. Ver ADR-029.

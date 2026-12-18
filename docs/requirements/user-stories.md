@@ -32,6 +32,9 @@ Cada criterio de aceptación es verificable y se traduce en al menos un test. La
 - Un refresh token válido devuelve un access token y un refresh token nuevos; el anterior queda marcado como usado.
 - Presentar un refresh token ya usado revoca toda su familia de sesiones y devuelve `401`.
 - Un refresh token vencido o revocado devuelve `401`.
+- Una solicitud cuyo `Origin` no coincide con `APP_ORIGIN` devuelve `403` y no consume el token.
+- Dos solicitudes simultáneas con el mismo token no pueden tener éxito las dos.
+- La sesión vence a los 30 días de iniciada, aunque se siga renovando.
 
 **AUTH-4 · Cerrar sesión.** *Como usuario, quiero cerrar sesión, para que nadie pueda reutilizar mi sesión.*
 - El refresh token queda revocado y un intento posterior de renovarlo devuelve `401`.
@@ -50,6 +53,12 @@ Cada criterio de aceptación es verificable y se traduce en al menos un test. La
 - Se revocan todas las sesiones activas del usuario.
 - En su próximo inicio de sesión, el usuario debe elegir una contraseña nueva antes de hacer cualquier otra cosa.
 - La acción queda registrada con el Admin que la ejecutó.
+
+**AUTH-8 · Cambiar mi contraseña.** *Como usuario autenticado, quiero cambiar mi contraseña, para mantener mi cuenta segura o reemplazar una contraseña temporal.*
+- Exige la contraseña actual: si es incorrecta devuelve `422 INVALID_CURRENT_PASSWORD`.
+- Una contraseña nueva igual a la actual devuelve `422 PASSWORD_UNCHANGED`; una de menos de 12 caracteres devuelve `400`.
+- Se revocan todas las sesiones del usuario y se abre una nueva en el dispositivo que hizo el cambio.
+- Con `must_change_password` activo, este endpoint y `/auth/me` son los únicos permitidos; el resto devuelve `403 PASSWORD_CHANGE_REQUIRED`. Al cambiarla, el indicador se desactiva.
 
 ---
 

@@ -6,6 +6,9 @@ import * as schema from './schema.js';
 
 export type Database = NodePgDatabase<typeof schema>;
 
+/** A database handle or the transaction handle received by db.transaction(). */
+export type Executor = Database | Parameters<Parameters<Database['transaction']>[0]>[0];
+
 export interface DatabaseConnection {
   readonly db: Database;
   readonly pool: pg.Pool;

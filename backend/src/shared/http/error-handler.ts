@@ -66,6 +66,7 @@ export function createErrorHandler(): ErrorRequestHandler {
       req.log.error({ err: error }, 'Unhandled error');
     }
 
+    res.set(appError.headers);
     res
       .status(appError.status)
       .type('application/problem+json')
