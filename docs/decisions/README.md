@@ -1,6 +1,6 @@
 # Registro de decisiones de arquitectura
 
-Cada decisión técnica del proyecto se documenta como un ADR (Architecture Decision Record): contexto, decisión, alternativas consideradas y consecuencias. Las ADR-001 a ADR-019 se tomaron el 2026-12-05 (Etapa 0, diseño). Las ADR-020 a ADR-029 se tomaron entre el 2026-12-07 y el 2026-12-14 (Etapa 1, fundamentos).
+Cada decisión técnica del proyecto se documenta como un ADR (Architecture Decision Record): contexto, decisión, alternativas consideradas y consecuencias. Las ADR-001 a ADR-019 se tomaron el 2026-12-05 (Etapa 0, diseño). Las ADR-020 a ADR-030 se tomaron entre el 2026-12-07 y el 2026-12-17 (Etapa 1, fundamentos).
 
 | ADR | Título | Estado |
 |---|---|---|
@@ -33,3 +33,4 @@ Cada decisión técnica del proyecto se documenta como un ADR (Architecture Deci
 | [ADR-027](ADR-027-esqueleto-del-backend-seguridad-http-tests-y-configuracion.md) | Esqueleto del backend: seguridad HTTP, tests y configuración | Aceptada |
 | [ADR-028](ADR-028-base-de-datos-postgresql-drizzle-migraciones-y-tests.md) | Base de datos: PostgreSQL 18, Drizzle, migraciones y tests de integración | Aceptada |
 | [ADR-029](ADR-029-autenticacion-implementacion.md) | Autenticación: implementación | Aceptada |
+| [ADR-030](ADR-030-gestion-de-alertas-de-dependencias-de-desarrollo.md) | Gestión de alertas en dependencias de desarrollo | Aceptada |
