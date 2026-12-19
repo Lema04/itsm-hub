@@ -1,73 +1,36 @@
-# ITSM Hub (working title)
+# Registro de decisiones de arquitectura
 
-A help desk / IT service management system: requesters report incidents, technicians work them through a controlled workflow, and administrators supervise service quality through SLA tracking and reports.
+Cada decisión técnica del proyecto se documenta como un ADR (Architecture Decision Record): contexto, decisión, alternativas consideradas y consecuencias. Las ADR-001 a ADR-019 se tomaron el 2026-12-05 (Etapa 0, diseño). Las ADR-020 a ADR-030 se tomaron entre el 2026-12-07 y el 2026-12-17 (Etapa 1, fundamentos).
 
-> **Status:** Stage 1 (foundations) in progress. The backend skeleton runs (configuration, logging, error handling and health checks) and the database layer is in place (PostgreSQL, Drizzle migrations, integration tests). Authentication (register, login, refresh, logout) is implemented; tickets are not yet. This README describes the planned scope, not shipped features.
-
-## Why this project
-
-A personal portfolio project focused on backend engineering: business rules, authorization, transactional integrity, SQL, testing and a full delivery pipeline (CI/CD, containers, deployment).
-
-## Planned scope (v1)
-
-- Three fixed roles: requester, technician, administrator.
-- Tickets with an enforced state machine (`OPEN` → `ASSIGNED` → `IN_PROGRESS` → `PENDING` → `RESOLVED` → `CLOSED`, plus `CANCELLED`).
-- Public and internal comments, and an immutable change history.
-- Support teams, with category-based routing of new tickets.
-- SLA policies, breach detection and at-risk tickets.
-- Dashboards for technicians and administrators.
-
-Deferred to later versions: IT assets, attachments, knowledge base, a separate supervisor role, email notifications, observability stack.
-
-## Tech stack
-
-| Area | Choice |
-|---|---|
-| Backend | Node.js 26 (LTS), Express 5, TypeScript |
-| Database | PostgreSQL 18, Drizzle ORM |
-| Background jobs | pg-boss |
-| Auth | Short-lived JWT access token + rotating refresh token, Argon2id |
-| Testing | Vitest, Supertest, Testcontainers |
-| Frontend | React, TypeScript, Tailwind CSS |
-| Tooling | pnpm workspaces, Docker, GitHub Actions |
-
-## Getting started
-
-Requirements: Node.js 26 (see `.nvmrc`) and pnpm (`npm install -g pnpm`).
-
-```bash
-pnpm install
-docker compose up -d db                # PostgreSQL 18 on localhost:5432
-cp backend/.env.example backend/.env   # PowerShell: Copy-Item backend/.env.example backend/.env
-pnpm --filter @itsm-hub/backend db:migrate
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='a-long-temporary-password' \
-  pnpm --filter @itsm-hub/backend db:seed-admin   # first administrator (PowerShell: set the variables first)
-pnpm --filter @itsm-hub/backend dev    # then open http://localhost:3000/ready
-pnpm test                              # unit and API tests
-pnpm --filter @itsm-hub/backend test:integration   # needs Docker (Testcontainers)
-```
-
-After changing a table definition, run `pnpm --filter @itsm-hub/backend db:generate` and commit the new migration; CI fails if it is missing.
-
-## Documentation
-
-Design documents are written in Spanish; code, commits and this README are in English.
-
-- [Architecture decision records](docs/decisions/README.md)
-- [User stories and acceptance criteria](docs/requirements/user-stories.md)
-- [Ticket state machine](docs/architecture/ticket-state-machine.md)
-- [Permissions matrix](docs/architecture/permissions-matrix.md)
-- [Data model](docs/database/erd.md)
-- [Authentication API](docs/api/auth.md)
-
-## Roadmap
-
-1. **Stage 0 — Design:** scope, decisions, stories, data model. Done.
-2. **Stage 1 — Backend foundations (in progress):** repository tooling, CI, backend skeleton, database, authentication.
-3. **Stage 2 — Ticket workflow and business rules.**
-4. **Stage 3 — Quality and automation:** tests, Docker, CI/CD, OpenAPI.
-5. **Stage 4 — Operations and analytics:** SLA jobs, dashboards, public deployment.
-
-## License
-
-[MIT](LICENSE)
+| ADR | Título | Estado |
+|---|---|---|
+| [ADR-001](ADR-001-alcance-de-la-version-1.md) | Alcance de la versión 1 | Aceptada |
+| [ADR-002](ADR-002-express-5-con-capas-explicitas.md) | Express 5 con capas explícitas | Aceptada |
+| [ADR-003](ADR-003-drizzle-orm-sobre-postgresql.md) | Drizzle ORM sobre PostgreSQL | Aceptada |
+| [ADR-004](ADR-004-pg-boss-para-tareas-programadas.md) | pg-boss para tareas programadas | Aceptada |
+| [ADR-005](ADR-005-autenticacion-con-jwt-de-acceso-y-refresh-token-rotativo.md) | Autenticación con JWT de acceso y refresh token rotativo | Aceptada |
+| [ADR-006](ADR-006-testing-con-vitest-supertest-y-testcontainers.md) | Testing con Vitest, Supertest y Testcontainers | Aceptada |
+| [ADR-007](ADR-007-idioma-del-proyecto.md) | Idioma del proyecto | Aceptada |
+| [ADR-008](ADR-008-monorepo-con-pnpm-workspaces.md) | Monorepo con pnpm workspaces | Aceptada |
+| [ADR-009](ADR-009-sla-24x7-en-v1.md) | SLA 24x7 en v1 | Aceptada |
+| [ADR-010](ADR-010-version-de-node.md) | Versión de Node | Aceptada |
+| [ADR-011](ADR-011-roles-y-permisos-de-v1.md) | Roles y permisos de v1 | Aceptada |
+| [ADR-012](ADR-012-maquina-de-estados-de-los-tickets.md) | Máquina de estados de los tickets | Aceptada |
+| [ADR-013](ADR-013-modelo-de-datos-de-v1.md) | Modelo de datos de v1 | Aceptada |
+| [ADR-014](ADR-014-reglas-de-autenticacion-y-sesiones.md) | Reglas de autenticación y sesiones | Aceptada |
+| [ADR-015](ADR-015-reglas-de-usuarios-equipos-y-categorias.md) | Reglas de usuarios, equipos y categorías | Aceptada |
+| [ADR-016](ADR-016-consulta-de-tickets-y-respuestas-de-error.md) | Consulta de tickets y respuestas de error | Aceptada |
+| [ADR-017](ADR-017-flujo-de-trabajo-concurrencia-y-sla-ante-cambios.md) | Flujo de trabajo, concurrencia y SLA ante cambios | Aceptada |
+| [ADR-018](ADR-018-comentarios-historial-y-garantias-en-la-base.md) | Comentarios, historial y garantías en la base | Aceptada |
+| [ADR-019](ADR-019-sla-tickets-en-riesgo-y-reportes.md) | SLA, tickets en riesgo y reportes | Aceptada |
+| [ADR-020](ADR-020-repositorio-y-flujo-de-trabajo.md) | Repositorio y flujo de trabajo | Aceptada |
+| [ADR-021](ADR-021-calidad-de-codigo-typescript-estricto-eslint-prettier-y-veri.md) | Calidad de código: TypeScript estricto, ESLint, Prettier y verificación de commits | Aceptada |
+| [ADR-022](ADR-022-estructura-del-backend-por-modulos-de-dominio.md) | Estructura del backend por módulos de dominio | Aceptada |
+| [ADR-023](ADR-023-validacion-con-zod-y-openapi-generado-desde-los-esquemas.md) | Validación con Zod y OpenAPI generado desde los esquemas | Aceptada |
+| [ADR-024](ADR-024-logs-estructurados-con-pino-y-endpoints-de-salud.md) | Logs estructurados con Pino y endpoints de salud | Aceptada |
+| [ADR-025](ADR-025-errores-con-problem-details-rfc-9457.md) | Errores con Problem Details (RFC 9457) | Aceptada |
+| [ADR-026](ADR-026-ci-minimo-y-verificacion-del-titulo-del-pr.md) | CI mínimo y verificación del título del PR | Aceptada |
+| [ADR-027](ADR-027-esqueleto-del-backend-seguridad-http-tests-y-configuracion.md) | Esqueleto del backend: seguridad HTTP, tests y configuración | Aceptada |
+| [ADR-028](ADR-028-base-de-datos-postgresql-drizzle-migraciones-y-tests.md) | Base de datos: PostgreSQL 18, Drizzle, migraciones y tests de integración | Aceptada |
+| [ADR-029](ADR-029-autenticacion-implementacion.md) | Autenticación: implementación | Aceptada |
+| [ADR-030](ADR-030-gestion-de-alertas-de-dependencias-de-desarrollo.md) | Gestión de alertas en dependencias de desarrollo | Aceptada |

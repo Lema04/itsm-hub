@@ -14,9 +14,14 @@ allowBuilds:
 # Supply-chain hardening: do not install versions published less than 14 days ago (value in minutes).
 minimumReleaseAge: 20160
 
-# Security fixes for GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (cross-spawn)
-# and GHSA-3924-r96c-gp9w (minimatch). Remove these exceptions after 2026-12-14,
-# when both versions are older than 14 days.
+# Temporary exception for a security fix: testcontainers 12.2.3 dropped archiver, which removes
+# vulnerable versions of glob and minimatch from the dev tree. Remove these two entries after
+# 2026-12-28, when the release is 14 days old.
 minimumReleaseAgeExclude:
-  - cross-spawn@7.1.2
-  - minimatch@11.0.10
+  - testcontainers@12.2.3
+  - '@testcontainers/postgresql@12.2.3'
+
+# drizzle-kit 0.31 still pulls @esbuild-kit/core-utils, which pins an old esbuild (GHSA-67mh-4wv8-2f99).
+# Use the esbuild that drizzle-kit itself depends on. Remove when drizzle-kit drops @esbuild-kit.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
